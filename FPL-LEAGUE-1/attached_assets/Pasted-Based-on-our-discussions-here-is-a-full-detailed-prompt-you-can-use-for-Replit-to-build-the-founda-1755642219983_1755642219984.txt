@@ -1,0 +1,61 @@
+Based on our discussions, here is a full, detailed prompt you can use for Replit to build the foundation of your fantasy football app. It includes all the key decisions we've made regarding the technology stack and data structure.
+Prompt for Replit
+Create a full-stack fantasy football app named "FPL-AI-App".
+Project Description
+The app's primary purpose is to help fantasy football players make informed decisions by providing real-time player data and AI-powered recommendations. The core of the app will be built on a React Native front-end and a Supabase back-end.
+Technologies
+ * Front-End: React Native
+ * Styling: Tailwind CSS
+ * Back-End: Supabase (PostgreSQL database, Edge Functions)
+ * Data Source: Unofficial FPL JSON API (https://fantasy.premierleague.com/api/bootstrap-static/)
+Step-by-Step Build Plan
+1. Set up the Supabase Back-End
+ * Create the database tables. Write the SQL to create two tables: players and fixtures.
+   * players table:
+     CREATE TABLE players (
+  id INT PRIMARY KEY,
+  first_name TEXT,
+  last_name TEXT,
+  web_name TEXT,
+  team_id INT,
+  team_name TEXT,
+  position_id INT,
+  position TEXT,
+  value DECIMAL,
+  total_points INT,
+  points_per_game DECIMAL,
+  goals_scored INT,
+  assists INT,
+  clean_sheets INT,
+  form DECIMAL,
+  minutes_played INT,
+  bps INT,
+  news TEXT,
+  status TEXT,
+  dream_team_count INT
+);
+
+   * fixtures table:
+     CREATE TABLE fixtures (
+  id INT PRIMARY KEY,
+  code INT,
+  gameweek INT,
+  kickoff_time TIMESTAMPTZ,
+  home_team_id INT,
+  home_team_name TEXT,
+  away_team_id INT,
+  away_team_name TEXT,
+  finished BOOLEAN,
+  finished_provisional BOOLEAN,
+  difficulty_home INT,
+  difficulty_away INT,
+  home_score INT,
+  away_score INT
+);
+
+ * Create an Edge Function for Data Sync. Write a Supabase Edge Function (in TypeScript) that fetches data from the FPL API and upserts it into the players and fixtures tables.
+2. Develop the React Native Front-End
+ * Connect to Supabase. Use the @supabase/supabase-js library to connect the React Native app to the Supabase database.
+ * Build the "Team Summary" screen. Create a component that fetches data from the players table and displays it in a list. The list should show the player's name, team, position, value, and total points.
+ * Implement filtering and sorting. Add basic UI to filter and sort the player list by value, position, and total points.
+ * Future AI Integration. The final stage of the project will involve adding AI logic to provide player recommendations, based on the data in the database.
